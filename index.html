@@ -805,7 +805,7 @@ details.script-box[open] summary .caret { transform: rotate(180deg); }
     <div id="briefingList" style="display:flex;flex-direction:column;gap:12px;"></div>
     <div class="card">
       <div class="meta">자동 업로드 안내</div>
-      <p class="card-desc" style="color:var(--quiet);font-size:13px;">평일 오전 7시 아침조회 자료(오프닝 유머 · 와우포인트 · 실행 한마디)가 만들어질 때마다 이 탭 맨 위에 자동으로 쌓입니다.</p>
+      <p class="card-desc" style="color:var(--quiet);font-size:13px;">평일 오전 7시 아침조회 자료(오프닝 보험 이야기 · 와우포인트 · 실행 한마디)가 만들어질 때마다 이 탭 맨 위에 자동으로 쌓입니다.</p>
       <div class="actions">
         <a class="btn" href="prompt:보험 7시 아침조회 탭에 넣고 싶은 주제나 수정할 내용이 있어요.">주제 요청하기</a>
       </div>
@@ -1539,7 +1539,7 @@ function renderBriefings() {
           <svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>
         </button>
       </div>
-      ${b.humor ? `<div class="sub-block"><div class="sub-label">오프닝 보험 유머</div><p class="sub-text">${b.humor}</p></div>` : ''}
+      ${b.humor ? `<div class="sub-block"><div class="sub-label">오프닝 보험 이야기</div><p class="sub-text">${b.humor}</p></div>` : ''}
       <div class="sub-block"><div class="sub-label">이야기</div><p class="sub-text">${b.story}</p></div>
       <div class="sub-block"><div class="sub-label">오늘의 와우포인트</div><p class="sub-text">${b.wow}</p></div>
       ${b.script ? `
@@ -1785,7 +1785,7 @@ function openBriefingShare(id) {
   const b = BRIEFINGS.find(x => x.id === id);
   if (!b) return;
   const parts = [`[${b.date} 아침조회] ${b.title}`];
-  if (b.humor) parts.push(`\n■ 오프닝 보험 유머\n${b.humor}`);
+  if (b.humor) parts.push(`\n■ 오프닝 보험 이야기\n${b.humor}`);
   parts.push(`\n■ 이야기\n${b.story}`);
   parts.push(`\n■ 오늘의 와우포인트\n${b.wow}`);
   if (b.script) {

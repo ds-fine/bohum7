@@ -805,7 +805,7 @@ details.script-box[open] summary .caret { transform: rotate(180deg); }
     <div id="briefingList" style="display:flex;flex-direction:column;gap:12px;"></div>
     <div class="card">
       <div class="meta">자동 업로드 안내</div>
-      <p class="card-desc" style="color:var(--quiet);font-size:13px;">평일 오전 7시 아침조회 자료(오프닝 보험 이야기 · 와우포인트 · 실행 한마디)가 만들어질 때마다 이 탭 맨 위에 자동으로 쌓입니다.</p>
+      <p class="card-desc" style="color:var(--quiet);font-size:13px;">평일 오전 7시 아침조회 자료(오프닝 보험 이야기 · 와우포인트 · 오늘의 보험 퀴즈)가 만들어질 때마다 이 탭 맨 위에 자동으로 쌓입니다.</p>
       <div class="actions">
         <a class="btn" href="prompt:보험 7시 아침조회 탭에 넣고 싶은 주제나 수정할 내용이 있어요.">주제 요청하기</a>
       </div>
@@ -1295,6 +1295,18 @@ const BRIEFINGS = [
       question: "여러분은 최근 첫 상담에서 '증권 전체 분석' 같은 큰 부탁부터 꺼내셨나요, 아니면 부담 없는 '3분 확인' 하나부터 여셨나요?",
       closing: "오늘 만나는 고객님께는 작은 스티커 같은 '가벼운 예스' 하나부터 꼭 받아 오세요. 오늘도 파이팅입니다!"
     },
+    quiz: {
+      q: "건강검진 이상 소견을 깜빡하고 알리지 않고 가입했을 때, 다음 중 보험사가 '계약 전 알릴 의무 위반'으로 해지·보장 제한할 수 있는 경우는?",
+      options: [
+        "1. 회사가 위반 사실을 안 날부터 1개월 이상 지났을 때",
+        "2. 보장개시일부터 지급사유 없이 2년(진단계약 질병 1년)이 지났을 때",
+        "3. 다른 보험사에 가입한 타사 보험 가입내역을 알리지 않았을 때",
+        "4. 체결일부터 2년 6개월이 지났고, 1년 6개월 차에 해당 질환으로 지급사유가 발생했을 때"
+      ],
+      answer: "4번",
+      explain: "1·2번은 제척기간 경과, 3번은 제16조 제5항상 타사 가입내역 미고지만으로 해지·지급 거절이 불가합니다. 4번은 2년 내 지급사유가 발생했고 아직 체결 후 3년이 지나지 않아 해당할 수 있습니다(인과관계 입증 필요).",
+      source: "교보뇌·심장보험(무배당) 통합약관(2026.06.29) 제16조 제1항·제4항·제5항 (약관 p.30~31)"
+    },
     source: "1966 Journal of Personality and Social Psychology · Freedman & Fraser (Foot-in-the-Door Technique)"
   },
   {
@@ -1542,6 +1554,16 @@ function renderBriefings() {
       ${b.humor ? `<div class="sub-block"><div class="sub-label">오프닝 보험 이야기</div><p class="sub-text">${b.humor}</p></div>` : ''}
       <div class="sub-block"><div class="sub-label">이야기</div><p class="sub-text">${b.story}</p></div>
       <div class="sub-block"><div class="sub-label">오늘의 와우포인트</div><p class="sub-text">${b.wow}</p></div>
+      ${b.quiz ? `
+      <details class="script-box">
+        <summary><span>오늘의 보험 퀴즈 · ${b.quiz.q.slice(0, 24)}…</span><span class="caret">▼</span></summary>
+        <div class="script-body">
+          <div class="script-row"><strong>문제</strong>${b.quiz.q}</div>
+          <div class="script-row">${b.quiz.options.join('<br>')}</div>
+          <div class="script-row"><strong>정답 · ${b.quiz.answer}</strong>${b.quiz.explain}</div>
+          <div class="script-row" style="font-size:12px;color:var(--quiet);">근거: ${b.quiz.source}</div>
+        </div>
+      </details>` : ''}
       ${b.script ? `
       <details class="script-box">
         <summary><span>3분 조회 대본 열기 (질문 · 마무리 포함)</span><span class="caret">▼</span></summary>
@@ -1788,6 +1810,9 @@ function openBriefingShare(id) {
   if (b.humor) parts.push(`\n■ 오프닝 보험 이야기\n${b.humor}`);
   parts.push(`\n■ 이야기\n${b.story}`);
   parts.push(`\n■ 오늘의 와우포인트\n${b.wow}`);
+  if (b.quiz) {
+    parts.push(`\n■ 오늘의 보험 퀴즈\n${b.quiz.q}\n${b.quiz.options.join("\n")}\n정답: ${b.quiz.answer} — ${b.quiz.explain}\n(근거: ${b.quiz.source})`);
+  }
   if (b.script) {
     parts.push(`\n■ 3분 조회 대본\n- 오프닝: ${b.script.opening}\n- 질문: ${b.script.question}\n- 마무리: ${b.script.closing}`);
   }

@@ -835,7 +835,58 @@ details.script-box[open] summary .caret { transform: rotate(180deg); }
     <article class="card">
       <div class="card-head">
         <div>
-          <div class="meta"><span class="badge latest">신규</span> 2026-12-20 · MBN 뉴스7 요약</div>
+          <div class="meta"><span class="badge latest">신규</span> 2026-12-24 · 보인다보험 요약</div>
+          <h2 class="card-title">1·2세대 실손, 유지 vs 5세대 전환 핵심 정리</h2>
+        </div>
+        <button class="bm-btn" data-bm="edu-silson-5gen-options" aria-label="북마크">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>
+        </button>
+      </div>
+      <p class="card-desc">5세대 실손 출시와 함께 도입된 1·2세대 선택형 할인 특약(최대 30~40%)과 5세대 전환 3년 50% 할인을 4가지 핵심 숫자로 정리했습니다.</p>
+
+      <div class="edu-img-wrap">
+        <img class="edu-img" id="img-silson5" src="silson-5gen-options.png" alt="1·2세대 실손 유지 vs 5세대 전환 핵심 요약 카드">
+        <div class="edu-img-actions">
+          <span class="edu-img-hint">이미지를 길게 눌러도 저장할 수 있어요</span>
+          <button class="btn primary" type="button" data-save-img="img-silson5" data-filename="보험7시_실손유지vs5세대전환_요약카드.png">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-download"></use></svg>
+            이미지 저장·공유
+          </button>
+        </div>
+      </div>
+
+      <div class="video-slot">
+        <div class="video-info">
+          <span class="video-title">보인다보험 원문 영상 (17분 26초)</span>
+          <span class="video-sub">금감원 공식 발표! 1~2세대 실손 버티길 정말 잘했다. 축하드립니다! 재매입보다 더 좋은 희소식</span>
+        </div>
+        <a class="btn primary" href="https://youtu.be/kZZzR7nsWLk">영상 보러가기</a>
+      </div>
+
+      <div class="sub-block" style="margin-top:12px;">
+        <div class="sub-label">고객 발송용 문구 (길게 눌러 복사)</div>
+        <div class="msg-box" style="margin-top:6px;padding:12px;background:var(--card);">안녕하세요, 고객님.
+요즘 5세대 실손보험 이야기가 많아 기존 1·2세대 실손을 유지할지, 갈아탈지 고민하시는 분들이 많습니다. 핵심만 4줄로 정리해 드려요.
+
+✔️ 기존 1·2세대(2013년 3월 이전 가입)는 유지하면서 도수·주사·비급여 MRI만 빼는 '선택형 할인 특약'으로 1세대 최대 약 40%, 2세대 최대 약 30%까지 보험료를 줄일 수 있습니다.
+
+✔️ 병원을 거의 안 가셔서 5세대 전환을 고민하신다면, 11월부터 6개월 한시 운영되는 전환 할인으로 3년간 50% 추가 할인을 받을 수 있고 무심사 전환 및 6개월 내 철회(3개월 이후는 무청구 시)도 가능합니다.
+
+✔️ 다만 5세대는 감기·배탈·도수치료 같은 비중증 비급여 본인부담률이 50%, 연 한도가 5,000만→1,000만 원으로 줄어듭니다(암·뇌·심장 등 중증 비급여는 70% 보장 유지). 7월부터 급여화된 도수치료도 회당 43,850원·본인부담 95%(연 15회, 예외 최대 24회)로 바뀌었습니다.
+
+✔️ 보험료가 싸다고 무조건 좋은 건 아니고, 평소 병원 이용 패턴에 따라 유리한 선택이 달라집니다. 지금 가입하신 실손 세대와 가장 유리한 선택지가 궁금하시면 편하게 말씀해 주세요.
+
+영상 보기: https://youtu.be/kZZzR7nsWLk</div>
+        <div class="actions" style="margin-top:10px;">
+          <button class="btn primary" type="button" data-share-el="edu-msg-3" data-share-title="실손 유지 vs 5세대 전환 고객 발송 문구">복사 · 공유</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <div class="meta"><span class="badge">2026-12-20</span> MBN 뉴스7 요약</div>
           <h2 class="card-title">"집 담보로 억대 빚까지" — 간병 파산의 현실</h2>
         </div>
         <button class="bm-btn" data-bm="edu-caregiver-bankruptcy" aria-label="북마크">
@@ -1904,8 +1955,9 @@ document.getElementById("shareAllNews").addEventListener("click", () => {
 document.querySelectorAll("[data-share-el]").forEach(btn => {
   btn.addEventListener("click", () => {
     const map = {
-      "edu-msg-1": 0,
-      "edu-msg-2": 1
+      "edu-msg-3": 0,
+      "edu-msg-1": 1,
+      "edu-msg-2": 2
     };
     const boxes = document.querySelectorAll("#panel-edu .msg-box");
     const box = boxes[map[btn.dataset.shareEl]];
